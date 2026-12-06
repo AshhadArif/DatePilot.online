@@ -1,4 +1,4 @@
-export type DynamicBlockName = 'popular-countdowns' | 'days-from-today' | 'today-weekday' | 'current-week' | 'leap-year-status'
+export type DynamicBlockName = 'popular-countdowns' | 'days-from-today' | 'today-weekday' | 'today-date' | 'current-week' | 'leap-year-status'
 
 export type Block =
   | { type: 'p'; text: string }

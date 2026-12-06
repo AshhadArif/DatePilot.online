@@ -30,6 +30,7 @@ export const workContent: Record<string, ToolContent> = {
             ],
           },
           { type: 'note', text: 'Public holidays are country- and state-specific, so they are never assumed here. Subtract them yourself if your calculation requires it.' },
+          { type: 'note', text: '[Image: working-days-vs-calendar-days.png | Alt: "Week calendar showing five working days highlighted and two weekend days greyed out" | Caption: "A working-day count includes Monday to Friday and skips the weekend"]' },
         ],
       },
       {
@@ -54,6 +55,7 @@ export const workContent: Record<string, ToolContent> = {
           },
           { type: 'p', text: 'A range of 14 consecutive calendar days contains exactly 10 weekdays, always — two full weeks of five. A range of 10 calendar days is not fixed, because it depends on which weekday the range starts on.' },
           { type: 'p', text: 'One convention detail matters when you check the answer: this calculator counts both endpoints. A range from Monday to Friday is 5 working days, not 4. If you need the elapsed duration that excludes the starting day — the way a duration is usually defined — subtract 1 when the first date is a weekday.' },
+          { type: 'note', text: '[Image: working-days-whole-weeks.png | Alt: "Diagram breaking a date range into complete weeks of five weekdays plus a remainder" | Caption: "Each complete week contributes five weekdays; only the partial week at each end needs counting"]' },
         ],
       },
       {
@@ -100,6 +102,7 @@ export const workContent: Record<string, ToolContent> = {
           { type: 'p', text: 'The baseline is easy to check: 52 weeks multiplied by 5 weekdays gives 260. A common year has one day beyond those 52 weeks and a leap year has two, so the answer is 260 plus whichever of those extra days fall Monday to Friday — which is why a leap year can produce 260, 261, or 262 working days instead of always one more.' },
           { type: 'p', text: 'These are weekday counts, not paid working days. The figure after public holidays is lower: subtract the holidays your country and employer observe (national calendars commonly remove around eight to eleven weekday holidays), then your own leave. The tools on this page never assume a holiday list, because no single list fits every reader.' },
           { type: 'p', text: 'For the same question about the year as a whole — ordinal position and days left after a date — see the [Day of Year Calculator](/calendar/day-of-year). To turn a year count into actual due dates, move a date by weekdays with the [Business Date Calculator](/calculators/business-date-calculator) or plan in both directions with the [Deadline Calculator](/calculators/deadline-calculator).' },
+          { type: 'note', text: '[Image: business-days-per-year.png | Alt: "Bar chart of Monday-to-Friday day counts for recent years" | Caption: "A common year usually has 261 weekdays; leap years can yield 260, 261, or 262"]' },
         ],
       },
       {
@@ -134,10 +137,15 @@ export const workContent: Record<string, ToolContent> = {
       ['Does this calculator count the first and last date?', 'Yes. Both endpoints are counted when they are weekdays, so Monday to Friday returns 5 working days. For an elapsed duration that excludes the starting day, subtract 1 from the result.'],
       ['Is a working day the same as a business day?', 'For weekday counting, yes — both mean Monday to Friday. In a legal or banking context a business day may additionally exclude public holidays, which this tool does not remove automatically.'],
       ['Why does my answer differ by one day from another source?', 'Endpoint convention. One count includes the first date, the other excludes it. Compare whether each source counts both endpoints, and adjust by one day to match.'],
+      ['How many working days are in January 2026?', 'January 2026 has 22 weekday dates and 9 weekend dates, because it contains 31 days and starts on a Thursday. Remove any January public holidays your region observes to get the paid working-day figure.'],
     ],
     sources: [
       ['US Department of Labor — Wage and Hour Division', 'https://www.dol.gov/agencies/whd'],
       ['US Bureau of Labor Statistics — Work schedules glossary', 'https://www.bls.gov/bls/glossary.htm'],
+      ['ISO — ISO 8601 date and time format', 'https://www.iso.org/iso-8601-date-and-time-format.html'],
+      ['NIST — Time and Frequency Division', 'https://www.nist.gov/pml/time-and-frequency-division'],
+      ['Royal Museums Greenwich — Time topics', 'https://www.rmg.co.uk/stories/topics/time'],
+      ['CalculatorMe — Working Days', 'https://calculatorme.org/working-days'],
     ],
   },
 
@@ -161,6 +169,7 @@ export const workContent: Record<string, ToolContent> = {
         blocks: [
           { type: 'p', text: 'A business date calculator answers a scheduling question: given this date, what date falls a fixed number of working days away? Contracts phrase it as "payment due within 10 business days of the invoice date", delivery pages say "ships in 3 to 5 business days", and project plans count "5 working days after sign-off". In every case you need a calendar date, not a count.' },
           { type: 'p', text: 'The calculation cannot be done with simple multiplication. Ten business days is 14 calendar days when the window contains two full weekends, but the same count started on a weekend lands a day earlier, and a window that swallows a long weekend spans more calendar days than you would expect. Walking the calendar one day at a time is the only way to get it right.' },
+          { type: 'note', text: '[Image: business-date-walk-diagram.png | Alt: "Calendar strip showing a weekday walk that skips Saturday and Sunday" | Caption: "The calculator steps one day at a time and counts only Monday to Friday"]' },
         ],
       },
       {
@@ -201,6 +210,7 @@ export const workContent: Record<string, ToolContent> = {
             ],
           },
           { type: 'p', text: 'To subtract business days, move backward with the same rule: step back one day at a time and count only weekdays. Starting from Thursday, 1 October 2026, counting back 5 business days lands on Thursday, 24 September 2026 — the two weekend days in between are skipped, so the walk spans 7 calendar days.' },
+          { type: 'note', text: '[Image: add-business-days-manual.png | Alt: "Worked diagram adding whole weeks then counting remainder weekdays to a date" | Caption: "Break the count into whole weeks of seven days, then walk the remaining weekdays"]' },
         ],
       },
       {
@@ -219,6 +229,7 @@ export const workContent: Record<string, ToolContent> = {
           },
           { type: 'p', text: 'The first row starts on a weekday, so 10 business days equals exactly two calendar weeks (14 days). The third row is the interesting one: a single business day from Friday crosses the weekend and lands on Monday, three calendar days later. The fifth row shows the boundary case — a count of zero returns the start date unchanged.' },
           { type: 'note', text: 'These examples count Monday through Friday only. If a public holiday falls inside your window, subtract it manually from the result when your contract or policy requires holiday-free days.' },
+          { type: 'note', text: '[Image: business-date-examples.png | Alt: "Table of business-day moves showing result dates and calendar days spanned" | Caption: "The same business-day count spans different calendar lengths depending on the start weekday"]' },
         ],
       },
       {
@@ -251,10 +262,17 @@ export const workContent: Record<string, ToolContent> = {
       ['What if the start date falls on a weekend?', 'The count simply begins with the next weekday in the chosen direction. Starting on Saturday and adding 1 business day lands on Monday, because Saturday and Sunday are never counted as steps.'],
       ['Is 10 business days always 14 calendar days?', 'No. It is 14 calendar days when you start on a weekday and the window contains two full weekends. Start on a Saturday or Sunday and the same count spans fewer calendar days. The result reports the exact span every time.'],
       ['How is this different from the Working Days Calculator?', 'That tool answers "how many weekdays are in this range?" and returns a count. This tool answers "which date do I land on if I skip weekends?" and returns a date. Use whichever direction your question points.'],
+      ['What is 10 business days from today?', 'Enter today as the start date and 10 as the count, choose "After", and calculate. The result is the date ten Monday-to-Friday days ahead, with its weekday shown so you can confirm it is a working day.'],
+      ['Can I move a date by business days across a year boundary?', 'Yes. The walk follows real calendar dates, so a count begun in late December crosses into January correctly, including the year change. The result reports both the new date and the number of calendar days spanned.'],
+      ['Do business-day calculations include bank holidays?', 'No. Only weekends are skipped. Bank and public holidays differ by country and employer, so remove them manually if your deadline treats them as non-working days.'],
     ],
     sources: [
       ['US Department of Labor — Wage and Hour Division', 'https://www.dol.gov/agencies/whd'],
       ['US Bureau of Labor Statistics — Work schedules glossary', 'https://www.bls.gov/bls/glossary.htm'],
+      ['ISO — ISO 8601 date and time format', 'https://www.iso.org/iso-8601-date-and-time-format.html'],
+      ['NIST — Time and Frequency Division', 'https://www.nist.gov/pml/time-and-frequency-division'],
+      ['Royal Museums Greenwich — Time topics', 'https://www.rmg.co.uk/stories/topics/time'],
+      ['CalculatorMe — Business Date Calculator', 'https://calculatorme.org/business-date-calculator'],
     ],
   },
 }

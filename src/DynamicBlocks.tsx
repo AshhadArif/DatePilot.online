@@ -57,9 +57,12 @@ export function DaysFromToday() {
   </div>
 }
 
-export function TodayWeekday() {
+export function TodayWeekday({ variant = 'weekday' }: { variant?: 'weekday' | 'age' }) {
   const now = new Date()
-  return <p className="live-note">Today is <strong>{weekday(now)}</strong>, <time dateTime={iso(now)}>{pretty(now)}</time>. The weekday of a calendar date never changes, so this answer is the same for the whole day everywhere in the world.</p>
+  const trailing = variant === 'age'
+    ? ' Use this as the target date to read your age as of today.'
+    : ' The weekday of a calendar date never changes, so this answer is the same for the whole day everywhere in the world.'
+  return <p className="live-note">Today is <strong>{weekday(now)}</strong>, <time dateTime={iso(now)}>{pretty(now)}</time>.{trailing}</p>
 }
 
 export function CurrentWeek() {
@@ -79,10 +82,11 @@ export function LeapYearStatus() {
   return <p className="live-note"><strong>{year} is {leap ? '' : 'not '}a leap year</strong> — it has {leap ? 366 : 365} days{leap ? ' and includes 29 February' : ''}. The next leap year is {[...Array(8)].map((_, index) => year + 1 + index).find((value) => isLeap(value))}.</p>
 }
 
-export function DynamicBlock({ name }: { name: 'popular-countdowns' | 'days-from-today' | 'today-weekday' | 'current-week' | 'leap-year-status' }) {
+export function DynamicBlock({ name }: { name: 'popular-countdowns' | 'days-from-today' | 'today-weekday' | 'today-date' | 'current-week' | 'leap-year-status' }) {
   if (name === 'popular-countdowns') return <PopularCountdowns />
   if (name === 'days-from-today') return <DaysFromToday />
   if (name === 'today-weekday') return <TodayWeekday />
+  if (name === 'today-date') return <TodayWeekday variant="age" />
   if (name === 'current-week') return <CurrentWeek />
   return <LeapYearStatus />
 }

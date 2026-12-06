@@ -14,12 +14,28 @@ export const timeContent: Record<string, ToolContent> = {
       'Check again later for an updated figure; the countdown is measured at the moment you press the button.',
     ],
     sections: [
+      { heading: 'Real-World Applications of Countdowns', blocks: [
+        { type: 'p', text: 'A countdown turns a future date into a concrete number of days, hours or minutes, which makes waiting measurable and planning easier.' },
+        { type: 'h3', text: 'Events and Personal Milestones' },
+        { type: 'ul', items: [
+          'Counting the days until a wedding, holiday or graduation.',
+          'Tracking the time left before an exam or a competition.',
+          'Following a product launch or a film release date.',
+        ] },
+        { type: 'h3', text: 'Business and Operations' },
+        { type: 'ul', items: [
+          'Monitoring the run-up to a contract expiry or renewal date.',
+          'Counting down to a project go-live or a regulatory deadline.',
+        ] },
+        { type: 'note', text: '[Image: countdown-applications.png | Alt: "A countdown clock showing days, hours and minutes until a future event" | Caption: "Countdowns convert a future date into remaining time"]' },
+      ] },
       {
         heading: 'How Many Days Until...?',
         blocks: [
           { type: 'p', text: 'The most common countdown targets are holidays, birthdays, deadlines, and the start of something. The table below recalculates every time the page loads, so it always shows the current figure.' },
           { type: 'component', name: 'popular-countdowns' },
           { type: 'p', text: 'For any other date, use the calculator at the top of this page. If you only need whole calendar days rather than days and hours, the [Days Between Dates calculator](/calculators/days-between-dates) gives the same gap as a plain day count.' },
+          { type: 'note', text: '[Image: countdown-popular-targets.png | Alt: "List of popular countdown targets such as holidays, birthdays and deadlines with live day counts" | Caption: "Popular countdowns recalculate every time the page loads"]' },
         ],
       },
       {
@@ -43,6 +59,7 @@ export const timeContent: Record<string, ToolContent> = {
             ],
           },
           { type: 'p', text: 'If you need the count to a precise time of day instead — a deadline at midnight, a launch at noon — count calendar days with the [Days Between Dates calculator](/calculators/days-between-dates) or compare exact moments with the [Time Difference Calculator](/time/time-difference).' },
+          { type: 'note', text: '[Image: countdown-target-moment.png | Alt: "Diagram showing the countdown measured from the current time to 17:00 local on the target date" | Caption: "The countdown runs to 17:00 local time on the target date, not to midnight"]' },
         ],
       },
       {
@@ -51,6 +68,7 @@ export const timeContent: Record<string, ToolContent> = {
           { type: 'p', text: 'Suppose the current time is 14:00 on 15 September 2026 and the target date is 1 January 2027. The target moment is 1 January 2027 at 17:00 local time.' },
           { type: 'p', text: 'From 14:00 on 15 September to 14:00 on 1 January is 108 days; from 14:00 to 17:00 on the target date adds 3 more hours. The countdown therefore shows 108 days and 3 hours remaining. Check the same target an hour later and it shows 108 days and 2 hours.' },
           { type: 'p', text: 'The day count itself can be verified with a date calculation: the gap from 15 September 2026 to 1 January 2027 is 108 days, because September contributes 15 remaining days, October 31, November 30, December 31, and 1 January 1.' },
+          { type: 'note', text: '[Image: countdown-worked-example.png | Alt: "Timeline showing the 108-day, 3-hour countdown from 15 September 2026 to 1 January 2027" | Caption: "The countdown combines a calendar day gap with the remaining hours to the target time"]' },
         ],
       },
       {
@@ -94,6 +112,17 @@ export const timeContent: Record<string, ToolContent> = {
       ['Why does the countdown reach zero in the afternoon?', 'The target moment is 17:00 local time on the chosen date, not midnight. The countdown ends at the end of a typical working day on that date.'],
       ['How does daylight saving affect a countdown?', 'A clock change moves the local clock by an hour, so the elapsed time to the target shifts accordingly. The calculation uses timestamps, so the reported hours remain accurate.'],
       ['Is a countdown the same as a day difference?', 'No. A countdown is a live duration measured from now, while a day difference is the fixed gap between two dates. The countdown changes every minute; the date difference does not.'],
+      ['How many days until Christmas?', 'Christmas is 25 December, so the countdown depends on today\'s date. Enter 25 December of the current year and the calculator reports the remaining days and hours. Once the date has passed, use next year\'s 25 December to start a fresh countdown.'],
+      ['Why does the countdown not tick down automatically?', 'The result is measured at the moment you press "Calculate result". Press it again for an updated figure. For a continuously updating view, load the page again — the figure is always measured from the current device clock.'],
+      ['Does the countdown account for time zones?', 'It counts to 17:00 on the target date in your device\'s local time. If the event happens in another zone, convert the event moment to your zone first with the [Time Zone Converter](/time/time-zone-converter), then count to that date.'],
+    ],
+    sources: [
+      ['NIST — Time and frequency', 'https://www.nist.gov/pml/time-and-frequency-division'],
+      ['NASA — Calendars', 'https://eclipse.gsfc.nasa.gov/SEhelp/calendars.html'],
+      ['IANA — Time zones', 'https://www.iana.org/time-zones'],
+      ['ISO 8601', 'https://www.iso.org/iso-8601-date-and-time-format.html'],
+      ['CalculatorMe — Countdown', 'https://calculatorme.org/countdown'],
+      ['Royal Museums Greenwich — Time topics', 'https://www.rmg.co.uk/stories/topics/time'],
     ],
   },
 
@@ -111,11 +140,27 @@ export const timeContent: Record<string, ToolContent> = {
       'For differences between named time zones rather than two moments, use the [Time Zone Converter](/time/time-zone-converter).',
     ],
     sections: [
+      { heading: 'Real-World Applications of Time Difference', blocks: [
+        { type: 'p', text: 'A time difference calculator measures the elapsed time between two clock readings, which is useful whenever duration matters more than the date.' },
+        { type: 'h3', text: 'Work and Billing' },
+        { type: 'ul', items: [
+          'Calculating the length of a shift from 08:30 to 17:15, including an unpaid lunch break.',
+          'Measuring billable hours between a start and stop timestamp.',
+          'Working out overtime by comparing actual hours with a standard day.',
+        ] },
+        { type: 'h3', text: 'Travel and Everyday Use' },
+        { type: 'ul', items: [
+          'Finding the duration of a flight or train journey across a time zone change.',
+          'Measuring how long a task, workout or appointment took.',
+        ] },
+        { type: 'note', text: '[Image: time-difference-applications.png | Alt: "Start and end clock times with the elapsed hours and minutes highlighted" | Caption: "Subtract a start time from an end time to get a duration"]' },
+      ] },
       {
         heading: 'What Is a Time Difference?',
         blocks: [
           { type: 'p', text: 'A time difference is the elapsed duration between two instants: the number of hours and minutes you would count on a clock if you started at the first moment and stopped at the second. It is a measurement of time, not of dates — although the dates are what make the measurement non-trivial when the interval runs past midnight.' },
           { type: 'p', text: 'The same quantity is called a time gap, a duration between two times, or simply the difference between two times. All of them describe one number: how much time separates the two moments.' },
+          { type: 'note', text: '[Image: time-difference-concept.png | Alt: "Number line showing two moments with the elapsed hours and minutes between them" | Caption: "A time difference is the elapsed duration between two instants"]' },
         ],
       },
       {
@@ -132,6 +177,7 @@ export const timeContent: Record<string, ToolContent> = {
           },
           { type: 'p', text: 'The manual version fails most often at the midnight step. From 22:00 to 06:30 the next day the elapsed time is 8 hours and 30 minutes, not minus 15 hours 30 minutes. The calculator handles the crossing by working with the full date and time, not just the clock labels.' },
           { type: 'p', text: 'Doing it by hand is easy for short, same-day intervals: subtract the start hours and minutes from the end hours and minutes, borrowing 60 minutes if the minutes would go negative. Anything longer than a day is easier to count as full days plus the remaining hours.' },
+          { type: 'note', text: '[Image: time-difference-midnight-crossing.png | Alt: "Diagram showing a 22:00 to 06:30 interval crossing midnight and adding 24 hours" | Caption: "When the interval crosses midnight, add 24 hours instead of returning a negative duration"]' },
         ],
       },
       {
@@ -140,6 +186,7 @@ export const timeContent: Record<string, ToolContent> = {
           { type: 'p', text: 'Each input is interpreted as a moment in time, and the two are compared as timestamps. The absolute difference in minutes is then divided into whole hours and the leftover minutes, so the result is always reported as "X hours, Y minutes".' },
           { type: 'p', text: 'Because the calculation runs on real timestamps, a daylight saving transition inside the interval is counted correctly: the hour that the clocks skip or repeat appears exactly once in the elapsed time.' },
           { type: 'note', text: 'The result is reported in hours and minutes rather than converted into days. A week-long interval therefore shows as 168 hours, and a 30-day interval as 720 hours.' },
+          { type: 'note', text: '[Image: timestamp-difference-timeline.png | Alt: "Timeline comparing two date-time values as timestamps and dividing the difference into hours and minutes" | Caption: "Each input becomes a timestamp; the absolute difference is split into whole hours and leftover minutes"]' },
         ],
       },
       {
@@ -204,11 +251,17 @@ export const timeContent: Record<string, ToolContent> = {
       ['What happens when the interval crosses midnight?', 'The date part of each value is taken into account, so an interval from 22:00 to 06:30 the next day correctly returns 8 hours and 30 minutes.'],
       ['Does daylight saving change the answer?', 'The elapsed duration between two real moments is unaffected by clock changes, and the calculation works from timestamps. The clock labels on either side may shift by an hour around a transition.'],
       ['What if the first value is later than the second?', 'The result is still reported as a positive duration, with a note that the first value is the later moment.'],
+      ['How do I calculate the duration of an overnight shift?', 'Enter the clock-out on the next calendar date, so 22:00 on 15 January 2026 to 06:30 on 16 January 2026 returns 8 hours 30 minutes. If you only need shift hours with a break deduction, the [Work Hours Calculator](/time/work-hours-calculator) is built for that.'],
+      ['Why does a week show as 168 hours instead of 7 days?', 'This tool reports duration in hours and minutes only, so it does not switch units into days. Seven days × 24 hours = 168 hours. For a count in calendar days, use [Days Between Dates](/calculators/days-between-dates).'],
+      ['How precise is the result?', 'The result is rounded to whole hours and minutes from the exact timestamp difference. Seconds are not displayed, so two moments one second apart show as 0 hours 0 minutes.'],
     ],
     sources: [
       ['NIST — What Time is It? FAQs', 'https://www.nist.gov/pml/time-and-frequency-division/what-time-it-faqs'],
       ['BIPM — SI Brochure, time and frequency', 'https://www.bipm.org/en/measurement-units'],
       ['ISO — ISO 8601 date and time format', 'https://www.iso.org/iso-8601-date-and-time-format.html'],
+      ['IANA — Time Zone Database', 'https://www.iana.org/time-zones'],
+      ['Royal Museums Greenwich — Time topics', 'https://www.rmg.co.uk/stories/topics/time'],
+      ['CalculatorMe — Time Difference', 'https://calculatorme.org/time-difference'],
     ],
   },
 
@@ -231,6 +284,7 @@ export const timeContent: Record<string, ToolContent> = {
         blocks: [
           { type: 'p', text: 'A time zone converter takes a moment expressed in one zone and restates it in another. The underlying rule is fixed: every zone is described by its offset from Coordinated Universal Time, and converting means moving to UTC and then out to the destination offset.' },
           { type: 'p', text: 'What makes it more than addition is that offsets are not constant. Zones observe daylight saving rules that change the offset twice a year, and different zones switch on different dates — so the correct offset depends on the date you are converting, not just on the zone name.' },
+          { type: 'note', text: '[Image: time-zone-conversion-steps.png | Alt: "Diagram showing a source time converted to UTC and then out to the destination zone offset" | Caption: "Every conversion goes through UTC: source offset in, destination offset out"]' },
         ],
       },
       {
@@ -249,6 +303,7 @@ export const timeContent: Record<string, ToolContent> = {
             ],
           },
           { type: 'p', text: 'Because of this, abbreviations are unreliable. "EST" is often used for a zone that is actually on Eastern Daylight Time in summer, and several zones share the same three letters. Named zones remove the ambiguity, which is why the converter uses them.' },
+          { type: 'note', text: '[Image: named-zone-vs-offset.png | Alt: "Comparison of a fixed UTC offset and a named zone with winter and summer offsets" | Caption: "A named zone carries daylight-saving rules; a bare UTC offset does not"]' },
         ],
       },
       {
@@ -281,6 +336,7 @@ export const timeContent: Record<string, ToolContent> = {
           { type: 'p', text: 'A conversion often crosses midnight. 22:00 in New York on 20 January is 03:00 in London on 21 January — the same instant, but a different date on the calendar.' },
           { type: 'p', text: 'Any time difference of more than a few hours can move the date, and the direction depends on which way you are converting. Moving east makes the local time later, so late-evening times push into the next day; moving west makes it earlier, so early-morning times can fall back into the previous day.' },
           { type: 'p', text: 'Always read the date in a conversion result. For a countdown or deadline defined in another zone, convert the event moment first and then compare dates with the [Days Between Dates calculator](/calculators/days-between-dates).' },
+          { type: 'note', text: '[Image: time-zone-date-change.png | Alt: "Diagram showing 22:00 in New York converting to 03:00 the next day in London" | Caption: "A conversion can cross midnight, so the calendar date may change"]' },
         ],
       },
       {
@@ -329,10 +385,16 @@ export const timeContent: Record<string, ToolContent> = {
       ['Why can a converted time fall on a different date?', 'Zones can differ by several hours, so a late-evening time converted east crosses midnight into the next day, and an early-morning time converted west can fall into the previous day.'],
       ['Does daylight saving affect the conversion?', 'Yes. The offset for a zone changes when its clocks move, and zones change on different dates. The converter evaluates the rule for the date you enter rather than assuming a fixed offset.'],
       ['Why is my zone not a whole number of hours from UTC?', 'Some zones are offset by 30 or 45 minutes — India is UTC+5:30, for example. Named zones handle this correctly, which is why abbreviations and rough offsets should not be used for conversion.'],
+      ['What time is 9 AM New York in London?', 'In winter, 09:00 New York (EST, UTC−5) is 14:00 London (GMT, UTC+0). In summer, 09:00 New York (EDT, UTC−4) is 14:00 London (BST, UTC+1). The clock difference stays 5 hours because both zones move together, but both offsets change.'],
+      ['How do I schedule a meeting that works across zones?', 'Convert each attendee\'s working hours into a single reference zone, usually UTC, and look for the overlap. Then convert the agreed UTC time back into each attendee\'s local zone. Recheck the dates around daylight-saving transitions, when offsets change.'],
+      ['Does the converter handle half-hour and 45-minute zones?', 'Yes. Named zones carry their exact offset, including India at UTC+5:30, Nepal at UTC+5:45, and parts of Australia at UTC+9:30, so conversions are exact to the minute.'],
     ],
     sources: [
       ['IANA — Time Zone Database', 'https://www.iana.org/time-zones'],
       ['RFC 3339 — Date and Time on the Internet: Timestamps', 'https://www.rfc-editor.org/info/rfc3339'],
+      ['NIST — Time and Frequency Division', 'https://www.nist.gov/pml/time-and-frequency-division'],
+      ['ISO — ISO 8601 date and time format', 'https://www.iso.org/iso-8601-date-and-time-format.html'],
+      ['CalculatorMe — Time Zone Converter', 'https://calculatorme.org/time-zone-converter'],
     ],
   },
 
@@ -356,6 +418,7 @@ export const timeContent: Record<string, ToolContent> = {
         blocks: [
           { type: 'p', text: 'A time since calculator measures elapsed time from a past moment to right now. It is the past-facing twin of the countdown: a countdown looks forward to a target, a time-since looks backward to an anchor. Both are live measurements — leave the page open and the numbers keep moving.' },
           { type: 'p', text: 'The tool reports the answer in two forms because one span genuinely has two descriptions. "Three years since we started" describes anniversaries; "1,096 days, 4 hours, 12 minutes" describes clock time. Neither replaces the other, so the calculator shows both.' },
+          { type: 'note', text: '[Image: time-since-live-counter.png | Alt: "Live time-since counter showing calendar years, months and days alongside total elapsed time" | Caption: "The calendar line and the total line describe the same span in two different ways"]' },
         ],
       },
       {
@@ -380,6 +443,7 @@ export const timeContent: Record<string, ToolContent> = {
           { type: 'p', text: 'The calculator takes the moment you entered and subtracts it from the current device clock. The raw difference is decomposed into days, hours, minutes, and seconds for the total line. In parallel it walks the calendar from the start date to today — counting completed years to each anniversary, then months, then leftover days — for the calendar line. The clock refreshes once a second.' },
           { type: 'p', text: 'Because it reads your device clock, an unsynchronized device shows an unsynchronized answer. Nothing is sent anywhere: the calculation runs entirely in your browser, exactly like every other DatePilot tool.' },
           { type: 'note', text: 'Enter a moment in the future and the calculator says so instead of showing a negative count — elapsed time only runs one way.' },
+          { type: 'note', text: '[Image: time-since-calendar-vs-total.png | Alt: "Diagram comparing the calendar anniversary walk with the raw timestamp subtraction" | Caption: "One line walks calendar anniversaries; the other subtracts timestamps down to the second"]' },
         ],
       },
       {
@@ -403,6 +467,7 @@ export const timeContent: Record<string, ToolContent> = {
         blocks: [
           { type: 'p', text: 'The calendar line counts whole calendar dates; the total line counts raw clock time. When the start time is late in the day, the two views genuinely differ. Start at 18:00 on 30 September and read the result at 10:30 on 1 October: the calendar line reports 1 day (30 September to 1 October is one calendar date apart), while the total line reports 16 hours 30 minutes — not yet a full 24 hours.' },
           { type: 'p', text: 'Neither is wrong. The calendar line answers "which dates have we passed"; the total line answers "how much time has ticked by". Use anniversaries when you are thinking in birthdays and deadlines, and the raw total when you are thinking in durations.' },
+          { type: 'note', text: '[Image: time-since-disagreement-example.png | Alt: "Example showing 18:00 to 10:30 the next day reported as 1 calendar day but 16 hours 30 minutes" | Caption: "A calendar date can pass without a full 24 hours elapsing, so the two lines disagree"]' },
         ],
       },
       {
@@ -435,10 +500,16 @@ export const timeContent: Record<string, ToolContent> = {
       ['Why do the two lines sometimes disagree?', 'The calendar line counts whole calendar dates crossed; the total line counts clock time. If the start time is late in the day, one calendar date may have passed without 24 hours having elapsed.'],
       ['Can I measure time until a future date?', 'No — that is a countdown. Use the [Countdown Calculator](/time/countdown) for future targets; it reports the time remaining instead of time passed.'],
       ['Does it count leap days?', 'Yes. The total line counts every elapsed day, including 29 February, and the calendar line counts anniversaries rather than dividing by 365.'],
+      ['How long has it been since a specific date?', 'Enter that date and time in the past. The calendar line gives completed years, months, and days, while the total line gives days, hours, minutes, and seconds. Both update every second while the page stays open.'],
+      ['Why can two people get different results from the same start date?', 'The tool reads each device\'s clock. If the clocks are not synchronized, the "now" endpoints differ slightly, and the results differ by that amount. NIST-synchronized clocks avoid the discrepancy.'],
+      ['Can I use this to measure how long since an event in another time zone?', 'Yes, but enter the start as the same instant expressed in your local time. Convert the event moment with the [Time Zone Converter](/time/time-zone-converter) first, then paste the equivalent local date and time here.'],
     ],
     sources: [
       ['NIST — What Time is It? FAQs', 'https://www.nist.gov/pml/time-and-frequency-division/what-time-it-faqs'],
       ['BIPM — SI Brochure, time and frequency', 'https://www.bipm.org/en/measurement-units'],
+      ['ISO — ISO 8601 date and time format', 'https://www.iso.org/iso-8601-date-and-time-format.html'],
+      ['IANA — Time Zone Database', 'https://www.iana.org/time-zones'],
+      ['CalculatorMe — Time Since Calculator', 'https://calculatorme.org/time-since-calculator'],
     ],
   },
 
@@ -462,6 +533,7 @@ export const timeContent: Record<string, ToolContent> = {
         blocks: [
           { type: 'p', text: 'A work hours calculator converts clock-in and clock-out times into hours actually worked. It answers the question every hourly worker, freelancer, and manager asks at the end of a shift: how many hours do I put on the timesheet? The answer is the shift length minus any unpaid break, expressed both as hours and minutes and as a decimal number.' },
           { type: 'p', text: 'It is deliberately narrower than a full payroll system. No hourly rates, no overtime thresholds, no tax — just the time arithmetic, done correctly, so the number you carry into those other calculations is right.' },
+          { type: 'note', text: '[Image: work-hours-inputs-outputs.png | Alt: "Diagram of clock-in, clock-out and break inputs producing hours worked and decimal hours" | Caption: "Three inputs — clock-in, clock-out and unpaid break — produce net hours in two formats"]' },
         ],
       },
       {
@@ -521,6 +593,7 @@ export const timeContent: Record<string, ToolContent> = {
         blocks: [
           { type: 'p', text: 'When the clock-out time is numerically earlier than the clock-in time, the shift belongs to the next day: 22:00 to 06:00 is a standard 8-hour night shift, not a negative duration. The calculator adds the missing 24 hours automatically and flags the result as overnight.' },
           { type: 'p', text: 'A midnight crossing also changes the date on a timesheet. If your records include dates as well as times, remember that a shift started on Friday at 22:00 and ended on Saturday at 06:00 belongs to Friday\'s shift for reporting purposes, even though the clock-out fell on Saturday.' },
+          { type: 'note', text: '[Image: overnight-shift-timeline.png | Alt: "Timeline of a 22:00 to 06:00 night shift crossing midnight into the next day" | Caption: "A night shift is measured by adding 24 hours when clock-out is numerically earlier than clock-in"]' },
         ],
       },
       {
@@ -528,6 +601,7 @@ export const timeContent: Record<string, ToolContent> = {
         blocks: [
           { type: 'p', text: 'Spreadsheets and payroll systems usually want decimal hours rather than hours and minutes: 7 hours 30 minutes becomes 7.50, 8 hours 30 minutes becomes 8.50, and 20 minutes becomes 0.33. The conversion is minutes ÷ 60 — 30 ÷ 60 = 0.5, 45 ÷ 60 = 0.75.' },
           { type: 'p', text: 'Decimal hours add cleanly, which is why they are the payroll standard: five shifts of 7.50 total 37.50 hours, a figure you can multiply by a rate directly. Rounded to two decimal places, the calculator\'s decimal figure matches the format most timesheet columns expect.' },
+          { type: 'note', text: '[Image: decimal-hours-conversion-chart.png | Alt: "Chart converting minutes to decimal fractions of an hour, such as 30 minutes = 0.50" | Caption: "Decimal hours are minutes divided by 60, the format payroll spreadsheets expect"]' },
         ],
       },
       {
@@ -575,10 +649,16 @@ export const timeContent: Record<string, ToolContent> = {
       ['What are decimal hours?', 'Hours expressed as a decimal number of hours: 7 hours 30 minutes = 7.50, 8 hours 15 minutes = 8.25. Divide the minutes by 60 to convert. Timesheets and payroll systems prefer this format because the values add directly.'],
       ['Why does the calculator reject my times?', 'It reports an error when the clock-in equals the clock-out (usually a typo) or when the break is as long as or longer than the shift itself. Re-enter the times and calculate again.'],
       ['Does it calculate overtime or pay?', 'No. It reports hours worked only — no rates, overtime thresholds, or rounding rules. Apply your contract\'s rules to the raw hours it returns.'],
+      ['How do I add up a full week of shifts?', 'Calculate each shift separately, then add the decimal figures: 7.50 + 8.00 + 7.50 + 7.25 + 8.00 = 38.25 hours. Adding the minute values directly produces a wrong total because an hour has 60 minutes, not 100.'],
+      ['Should my lunch break be paid or unpaid?', 'That depends on your jurisdiction and contract. Many places require short rest breaks to be paid, while meal breaks of 30 minutes or more are commonly unpaid. Enter the break your employer actually deducts.'],
+      ['How do I round decimal hours?', 'Round the final decimal figure, not the minutes, to match your payroll policy: 7.499 rounds to 7.50, and 7.333 rounds to 7.33. Round once at the end rather than shifting the input times.'],
     ],
     sources: [
       ['US Department of Labor — Wage and Hour Division', 'https://www.dol.gov/agencies/whd'],
       ['US Bureau of Labor Statistics — Work schedules glossary', 'https://www.bls.gov/bls/glossary.htm'],
+      ['ISO — ISO 8601 date and time format', 'https://www.iso.org/iso-8601-date-and-time-format.html'],
+      ['NIST — Time and Frequency Division', 'https://www.nist.gov/pml/time-and-frequency-division'],
+      ['CalculatorMe — Work Hours Calculator', 'https://calculatorme.org/work-hours-calculator'],
     ],
   },
 }

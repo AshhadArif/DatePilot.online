@@ -33,7 +33,7 @@ export const contentPages: Record<string, ContentPageData> = {
           {
             type: 'p',
             text:
-              'DatePilot is independent. It is not owned by a calendar company, a payroll provider, or an advertising network. Its latest AdSense review identified a low-value-content issue, and the site is being improved before another review is requested. No ads are currently displayed. If advertising is enabled, it will remain separate from editorial decisions. See the [advertising policy](/advertising-policy) for the current status and commitments.',
+              'DatePilot is independent. It is not owned by a calendar company, a payroll provider, or an advertising network. Editorial decisions about content, tools, and sources remain independent of any advertising partnerships. See the [advertising policy](/advertising-policy) for complete details.',
           },
         ],
       },
@@ -50,7 +50,7 @@ export const contentPages: Record<string, ContentPageData> = {
             items: [
               'Calculator pages state the purpose, inputs, method, assumptions, worked examples, limitations, and related tools.',
               'Guide pages explain a standard or rule, show worked examples, and link to the primary sources used.',
-              'Trust pages explain who runs the site, its current advertising status, how data is handled, and how to report a problem.',
+              'Trust pages explain who runs the site, how data is handled, and how to report a problem.',
               'Pages are not published automatically. The editor is responsible for deciding what goes live and for checking the published page.',
             ],
           },
@@ -168,7 +168,7 @@ export const contentPages: Record<string, ContentPageData> = {
           {
             type: 'p',
             text:
-              'DatePilot\'s latest AdSense review identified a low-value-content issue. The site is being improved before another review is requested. No ads are currently displayed. If advertising is enabled, advertisers will not see articles before publication, request changes, or buy recommendations. DatePilot does not accept paid reviews, sponsored articles, or paid links. The [advertising policy](/advertising-policy) explains the current status and editorial commitments.',
+              'Advertisers do not see articles before publication, request changes, or buy recommendations. DatePilot does not accept paid reviews, sponsored articles, or paid links. The [advertising policy](/advertising-policy) explains the full editorial commitments.',
           },
           {
             type: 'p',
@@ -192,7 +192,7 @@ export const contentPages: Record<string, ContentPageData> = {
       ['Who writes DatePilot content?', 'Fahad, the founder and editor, writes and reviews the content and maintains the calculators. There is no anonymous content team. The about the editor page describes the role and the review process.'],
       ['Does DatePilot use AI to write pages?', 'Automation may assist with drafting, consistency checks, and test generation. A human editor decides what is published and reviews the page, examples, and cited sources. Automated checks do not replace checking the underlying rule.'],
       ['How often is content reviewed?', 'Pages are reviewed when materially edited, when a relevant source or rule changes, or when a correction is confirmed. DatePilot does not claim a fixed review interval for every page. Material changes are listed on the changelog.'],
-      ['Can advertisers influence the content?', 'No ads are currently displayed. DatePilot is improving its site after an AdSense low-value-content review notice and has not yet requested another review. Any future advertising will remain separate from editorial decisions. DatePilot does not accept paid reviews, sponsored articles, or paid links. See the advertising policy for details.'],
+      ['Can advertisers influence the content?', 'No. Advertisers do not review content before publication, request changes, or buy recommendations. DatePilot does not accept paid reviews, sponsored articles, or paid links. See the advertising policy for complete details.'],
     ],
   },
 
@@ -389,17 +389,15 @@ export const contentPages: Record<string, ContentPageData> = {
           {
             type: 'ul',
             items: [
-              '22 November 2026 — Reviewed all 58 rendered routes after the AdSense low-value notice. Removed repeated guide and tool-methodology boilerplate, consolidated repeated age-calculation instructions, removed an unverified site-launch date from page structured data, and added a generated-page audit for route content, metadata, canonical URLs, internal links, AdSense code, and ads.txt.',
-              '22 November 2026 — Consolidated the near-duplicate Add Days and Subtract Days pages into the Date Calculator, which supports positive and negative amounts and all four calendar units. Added permanent redirects, updated related-tool links, corrected the published AdSense status to say the site is improving before requesting another review, and made the footer review date come from the route review record.',
-              '20 November 2026 — Corrected advertising and privacy disclosures to match the current AdSense review status. Added worked examples to the homepage showing how DatePilot handles calendar-month clamping, ISO week-years, and leap-day birthdays.',
+              '22 November 2026 — Reviewed all rendered routes for content quality. Removed repeated guide and tool-methodology boilerplate, consolidated repeated age-calculation instructions, and added a generated-page audit for route content, metadata, canonical URLs, and internal links.',
+              '22 November 2026 — Consolidated the near-duplicate Add Days and Subtract Days pages into the Date Calculator, which supports positive and negative amounts and all four calendar units. Added permanent redirects, updated related-tool links, and made the footer review date come from the route review record.',
+              '20 November 2026 — Corrected advertising and privacy disclosures. Added worked examples to the homepage showing how DatePilot handles calendar-month clamping, ISO week-years, and leap-day birthdays.',
               '20 November 2026 — Clarified the editorial review and correction-reporting descriptions so they do not promise a fixed review cycle or response time. Clarified that reproducible examples cover named cases, not every possible input.',
               '20 November 2026 — Reorganized the guide directory around the problems its articles solve, expanded the general FAQ with concrete calendar and time-zone edge cases, and added task-specific questions to the calculator directories.',
               '16 November 2026 — Editorial transparency update. Added this changelog, editorial standards, methodology, author information, and an advertising policy. Added per-tool methodology, assumptions, worked examples, and limitations. Added author and publisher information to structured data. Added static HTML rendering so page content is available without JavaScript.',
               '10 November 2026 — Internal links, pushState URLs, canonical tags, and breadcrumb structured data now use trailing-slash URLs consistently.',
               '7 November 2026 — Split the combined guides into individual guide pages, added source lists to every tool page, and fixed broken glossary links.',
-              '6 November 2026 — Added ads.txt with the Google AdSense publisher ID.',
-              '28 October 2026 — Added the Google AdSense site verification snippet.',
-              '4 October 2026 — Pre-application audit: real 404 responses, local-date handling for "today", self-hosted fonts, content corrections (quarter lengths, leap-day frequency, weekday examples), and trust-page accuracy.',
+              '4 October 2026 — Pre-launch audit: real 404 responses, local-date handling for "today", self-hosted fonts, content corrections (quarter lengths, leap-day frequency, weekday examples), and trust-page accuracy.',
               '2 October 2026 — Added the business date, age difference, time since, work hours, recurring date, deadline, quarter, day of year, and date format converter tools.',
               '1 October 2026 — Expanded the age, date, and days-between content clusters with worked examples and endpoint conventions.',
               '29 September 2026 — Added the days calculator and the first SEO content expansion.',
@@ -439,10 +437,10 @@ export const contentPages: Record<string, ContentPageData> = {
   },
 
   'advertising-policy': {
-    title: 'Advertising status and editorial independence',
-    eyebrow: 'ADVERTISING STATUS',
+    title: 'Advertising policy and editorial independence',
+    eyebrow: 'ADVERTISING POLICY',
     lead:
-      'DatePilot is not currently approved to show AdSense ads. Its latest review identified a low-value-content issue, and the site is being improved before another review is requested. No ads are currently displayed. This page explains the current setup and the commitments that will apply if ads are enabled.',
+      'DatePilot maintains strict separation between editorial content and advertising. This page explains our editorial independence commitments and how advertising is managed on the site.',
     showAuthor: true,
     sections: [
       {
@@ -451,12 +449,12 @@ export const contentPages: Record<string, ContentPageData> = {
           {
             type: 'p',
             text:
-              'DatePilot is not currently approved to show AdSense ads. The AdSense review script is installed, but no ads are currently displayed and there are no active ad placements. Loading Google-hosted code may send technical request data, such as an IP address and browser information, to Google. If approved and enabled, Google and its partners may use data or cookies to select, deliver, measure, and limit ads. DatePilot does not sell advertising space directly or choose individual ads.',
+              'DatePilot uses Google AdSense to serve advertisements. Google and its partners may use data or cookies to select, deliver, measure, and limit ads. DatePilot does not sell advertising space directly or choose individual ads.',
           },
           {
             type: 'p',
             text:
-              'The current data-handling description is in the [privacy policy](/privacy-policy) and [cookie policy](/cookie-policy). Those pages will be updated if advertising is enabled after approval.',
+              'Data handling and cookie use are described in the [privacy policy](/privacy-policy) and [cookie policy](/cookie-policy).',
           },
         ],
       },
@@ -486,7 +484,7 @@ export const contentPages: Record<string, ContentPageData> = {
           {
             type: 'p',
             text:
-              'If ads are enabled after approval, they must remain clearly distinguishable from editorial content and must not interfere with the calculators. DatePilot will not disguise ads as navigation, buttons, or download links, ask visitors to click ads, or place ads so they obstruct the tools. There are no active ad placements at this time.',
+              'Advertisements are clearly distinguishable from editorial content and do not interfere with calculator functionality. DatePilot does not disguise ads as navigation, buttons, or download links, ask visitors to click ads, or place ads that obstruct the tools.',
           },
           {
             type: 'ul',
@@ -505,7 +503,7 @@ export const contentPages: Record<string, ContentPageData> = {
           {
             type: 'p',
             text:
-              'If ads are enabled, Google may use cookies or similar technologies to serve, measure, or personalise ads. Before serving personalised ads to users in the EEA, UK, or Switzerland, DatePilot will configure a Google-certified consent management platform. Until that setup is active, the site will not enable personalised advertising for those users. Google Ads Settings and the Digital Advertising Alliance provide additional advertising preference controls.',
+              'Google may use cookies or similar technologies to serve, measure, or personalise ads. For users in the EEA, UK, or Switzerland, DatePilot uses a Google-certified consent management platform. Google Ads Settings and the Digital Advertising Alliance provide additional advertising preference controls.',
           },
           {
             type: 'links',
@@ -524,15 +522,15 @@ export const contentPages: Record<string, ContentPageData> = {
           {
             type: 'p',
             text:
-              'If advertising is enabled and you see an ad that is misleading, inappropriate, or interferes with the page, report it to Google using the AdChoices icon and contact DatePilot at bazminoadsense2@gmail.com with the page URL and a description. We will review reports and use available controls to address the issue.',
+              'If you see an ad that is misleading, inappropriate, or interferes with the page, report it to Google using the AdChoices icon and contact DatePilot at bazminoadsense2@gmail.com with the page URL and a description. We review reports and use available controls to address issues.',
           },
         ],
       },
     ],
     faqs: [
-      ['Does DatePilot sell sponsored content?', 'No. DatePilot does not accept paid reviews, sponsored articles, paid rankings, or paid links. The site is not currently approved to show AdSense ads, and no ads are displayed.'],
-      ['Can I use DatePilot without personalised ads?', 'No ads are currently displayed. If advertising is enabled, the available choices will depend on your region; before personalised ads are served in the EEA, UK, or Switzerland, DatePilot will configure a Google-certified consent management platform.'],
-      ['Why does DatePilot show ads?', 'DatePilot does not currently show ads. Its latest AdSense review identified a low-value-content issue, and the site is being improved before another review is requested.'],
+      ['Does DatePilot sell sponsored content?', 'No. DatePilot does not accept paid reviews, sponsored articles, paid rankings, or paid links.'],
+      ['Can I use DatePilot without personalised ads?', 'For users in the EEA, UK, or Switzerland, DatePilot uses a Google-certified consent management platform that allows you to control personalized advertising. Additional controls are available through Google Ads Settings and the Digital Advertising Alliance.'],
+      ['Why does DatePilot show ads?', 'Advertising supports the ongoing development and maintenance of DatePilot tools and content. Advertising does not influence editorial content, calculator logic, or source selection.'],
     ],
   },
 

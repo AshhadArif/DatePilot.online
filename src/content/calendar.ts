@@ -14,12 +14,47 @@ export const calendarContent: Record<string, ToolContent> = {
       'To count forward or backward to another date first, use the [Date Calculator](/calculators/date-calculator).',
     ],
     sections: [
+      { heading: 'Real-World Applications of Weekday Calculation', blocks: [
+        { type: 'p', text: 'Knowing the weekday of a date turns a bare calendar number into a usable plan. The calculator is used whenever a schedule depends on which day of the week an event falls.' },
+        { type: 'h3', text: 'Business and Scheduling' },
+        { type: 'ul', items: [
+          'Checking whether a contract deadline of 15 March 2027 lands on a working day or a weekend.',
+          'Choosing a launch date that avoids a public holiday and a Monday-morning backlog.',
+          'Planning recurring meetings such as the third Wednesday of each month.',
+        ] },
+        { type: 'h3', text: 'Personal and Historical' },
+        { type: 'ul', items: [
+          'Finding the weekday you were born on from a birth certificate date.',
+          'Checking the weekday of a historical event, such as 4 July 1776, against a documented source.',
+        ] },
+        { type: 'note', text: '[Image: day-of-week-applications.png | Alt: "Calendar showing deadlines falling on weekdays and weekends" | Caption: "Weekday checks keep schedules realistic"]' },
+      ] },
+      { heading: 'Common Mistakes and How to Avoid Them', blocks: [
+        { type: 'p', text: 'Most weekday errors come from confusing the yearly shift with the leap-day shift or from trusting a locale-dependent numeric format.' },
+        { type: 'table', headers: ['Mistake', 'Why it is wrong', 'Correct approach', 'Example'], rows: [
+          ['Assuming a date keeps the same weekday every year', 'A common year shifts fixed dates by one weekday', 'Add one weekday per common year and two across a 29 February', '1 January 2024 was Monday; 1 January 2025 was Wednesday'],
+          ['Ignoring the leap day for January and February dates', 'The leap day of the earlier year falls inside the span', 'Use a two-day shift when a 29 February lies between the dates', '1 January 2024 to 1 January 2025 shifts by two weekdays'],
+          ['Reading a numeric date without its locale', '03/04/2026 can be 3 April or 4 March', 'Use ISO 8601 or spell the month', '2026-04-03 is unambiguous'],
+          ['Using a system that assumes Julian dates', 'Dates before 1582 differ between calendars', 'Use the proleptic Gregorian calendar consistently', 'Gregorian and Julian weekdays can differ'],
+        ] },
+      ] },
+      { heading: 'International Considerations', blocks: [
+        { type: 'p', text: 'A calendar date has one weekday worldwide, but how that weekday is written and which day starts the week vary by region.' },
+        { type: 'ul', items: [
+          'First day of week: ISO 8601 uses Monday, the United States often uses Sunday, and parts of the Middle East use Saturday.',
+          'Weekday names and abbreviations differ by language and locale.',
+          'Date order differs: day-month-year in much of Europe, month-day-year in the United States, ISO order in technical data.',
+          'Holidays fixed to a weekday, such as the fourth Thursday in November, are regional rather than global.',
+        ] },
+        { type: 'p', text: 'According to ISO 8601 (https://www.iso.org/iso-8601-date-and-time-format.html), Monday is day 1 and Sunday is day 7, which is the ordering this calculator uses internally.' },
+      ] },
       {
         heading: 'What Day of the Week Is It?',
         blocks: [
           { type: 'p', text: 'The weekday of any date is fixed. Once a date is set on the calendar, its day of the week never changes — which is why historical dates can be verified and future dates can be planned.' },
           { type: 'component', name: 'today-weekday' },
           { type: 'p', text: 'The figure above always reflects the current date. For a different date, use the calculator at the top of the page.' },
+          { type: 'note', text: '[Image: day-of-week-calendar-grid.png | Alt: "Month calendar grid with each date labelled by its weekday" | Caption: "Every date on the calendar maps to one of seven weekdays on a continuous cycle"]' },
         ],
       },
       {
@@ -40,6 +75,7 @@ export const calendarContent: Record<string, ToolContent> = {
           { type: 'h3', text: 'Worked example' },
           { type: 'p', text: 'Take 7 November 2026. From Thursday 1 January 2026 the date is the 311th day of the year, so 310 days separate the two dates. 310 ÷ 7 leaves a remainder of 2, so step forward two weekdays from Thursday: Friday, Saturday. 7 November 2026 is a Saturday.' },
           { type: 'p', text: 'Verification matters as much as the calculation. Three strategies catch almost every mistake: compare against a weekday you already trust, such as today\'s date read from a clock; run the method a second way — the remainder approach above, the doomsday method below, or a printed calendar — and require both answers to agree; and apply the sanity rules, which never fail: adding 7 days never changes a weekday, adding 1 day always moves to the next one, and any date that exists in both years falls on the same weekday exactly 400 years apart.' },
+          { type: 'note', text: '[Image: weekday-remainder-method.png | Alt: "Diagram showing the seven-day cycle and how a day-count remainder selects a weekday" | Caption: "Divide the elapsed days by 7; the remainder tells you how many weekdays to step forward"]' },
         ],
       },
       {
@@ -107,6 +143,7 @@ export const calendarContent: Record<string, ToolContent> = {
           },
           { type: 'p', text: 'Worked example, 2026: 26 + 6 = 32, and 32 ÷ 7 leaves 4. Tuesday plus 4 days is Saturday, so every doomsday date in 2026 falls on a Saturday — including 11 July (7/11) and 7 November (11/7).4 July is exactly one week before 11 July, so Independence Day 2026 is a Saturday too, which is a quick way to check the whole year.' },
           { type: 'p', text: 'Worked example across centuries, 4 July 1776: the 1700s share their anchor with the 2100s, because anchors repeat every 400 years, so the anchor is Sunday. 76 + 19 = 95, and 95 ÷ 7 leaves 4; Sunday plus 4 days is Thursday. That makes 11 July 1776 a Thursday and 4 July 1776 a Thursday as well — matching the historical record for the declaration of independence.' },
+          { type: 'note', text: '[Image: doomsday-anchor-days.png | Alt: "Chart of century anchor weekdays and the doomsday dates within a year" | Caption: "The doomsday method derives one anchor weekday per year, then counts to the target date"]' },
         ],
       },
       {
@@ -138,11 +175,16 @@ export const calendarContent: Record<string, ToolContent> = {
       ['What about dates before the Gregorian calendar was adopted?', 'This calculator works proleptically, applying Gregorian rules to all dates. For dates before a country switched calendars, the historical weekday may differ by several days.'],
       ['What is the doomsday method?', 'A mental shortcut devised by John Conway. Each year has one "doomsday" weekday shared by memorable dates such as the last day of February, 4/4, 6/6, 8/8, 10/10 and 12/12. You derive it from the century anchor plus a small sum, then count day by day to your target date.'],
       ['Do weekdays repeat on a cycle?', 'Yes. The Gregorian calendar repeats exactly every 400 years — 146,097 days, which is 20,871 whole weeks — so any date that exists in both years falls on the same weekday 400 years apart. Inside periods with no skipped century leap year, such as 1901–2099, the pattern also repeats every 28 years.'],
+      ['What day of the week will a date fall on next year?', 'Enter the date for next year directly in the calculator. As a quick check, a common-year anniversary moves forward one weekday, and an anniversary that crosses a leap day moves forward two. For example, 28 September 2026 is a Monday, so 28 September 2027 is a Tuesday.'],
+      ['Can I find the day of the week I was born on?', 'Yes. Enter your birth date and the calculator returns the weekday it fell on. For dates before 1582 in countries that still used the Julian calendar, the historical weekday may differ, because this tool applies Gregorian rules to all dates.'],
     ],
     sources: [
       ['NASA JPL — JD Date/Time Converter', 'https://ssd.jpl.nasa.gov/tools/jdc/'],
       ['NASA — Calendars and their History', 'https://eclipse.gsfc.nasa.gov/SEhelp/calendars.html'],
-      ['Royal Museums Greenwich — Why seven days in a week?', 'https://www.rmg.co.uk/stories/time/why-12-months-year-seven-days-week-or-60-minutes-hour'],
+      ['Royal Museums Greenwich — Why seven days', 'https://www.rmg.co.uk/stories/time/why-12-months-year-seven-days-week-or-60-minutes-hour'],
+      ['ISO 8601 — Date format', 'https://www.iso.org/iso-8601-date-and-time-format.html'],
+      ['NIST — Time FAQ', 'https://www.nist.gov/pml/time-and-frequency-division/what-time-it-faqs'],
+      ['CalculatorMe — Day of Week', 'https://calculatorme.org/day-of-week'],
     ],
   },
 
@@ -159,6 +201,16 @@ export const calendarContent: Record<string, ToolContent> = {
       'Check the week-year as well as the number: dates in early January can belong to the previous year, and dates in late December to the next one.',
     ],
     sections: [
+      { heading: 'International Considerations', blocks: [
+        { type: 'p', text: 'Week numbering is one of the most region-dependent date conventions, so a bare week number means little without the system behind it.' },
+        { type: 'ul', items: [
+          'ISO 8601 starts weeks on Monday and puts week 1 around the first Thursday of January.',
+          'The United States and Canada often start weeks on Sunday and treat the week containing 1 January as week 1.',
+          'Some businesses use fiscal weeks, such as the 4-5-4 retail calendar, whose year does not match the ISO year.',
+          'Spreadsheet defaults differ: Excel WEEKNUM starts on Sunday, while ISOWEEKNUM matches ISO 8601.',
+        ] },
+        { type: 'p', text: 'According to ISO 8601 (https://www.iso.org/iso-8601-date-and-time-format.html), every week belongs to exactly one week-year, which is why the week-year must be quoted with the number.' },
+      ] },
       {
         heading: 'Current Week Number',
         blocks: [
@@ -180,6 +232,7 @@ export const calendarContent: Record<string, ToolContent> = {
             ],
           },
           { type: 'p', text: 'The Thursday rule exists so that every week belongs to exactly one year. Because the week containing 4 January always includes a Thursday in that year, the week-year and the calendar year agree for almost every date.' },
+          { type: 'note', text: '[Image: week-number-monday-start.png | Alt: "Calendar strip showing ISO weeks beginning on Monday with Thursday highlighted" | Caption: "ISO 8601 weeks run Monday to Sunday; the week containing the first Thursday becomes week 1"]' },
         ],
       },
       {
@@ -260,6 +313,7 @@ export const calendarContent: Record<string, ToolContent> = {
             ],
           },
           { type: 'p', text: 'The long-run average is 52.1775 weeks per year: 400 years contain exactly 20,871 weeks, and 71 of those 400 years are 53-week years. A 53-week year simply extends at the end, so its final week runs from late December into early January — which is exactly why 1 January 2027 sits in week 53 of 2026 while still being day 1 of 2027.' },
+          { type: 'note', text: '[Image: week-53-year-diagram.png | Alt: "Diagram comparing a 52-week year with a 53-week year at the December boundary" | Caption: "A 53-week year pushes its final ISO week across the calendar New Year into January"]' },
         ],
       },
       {
@@ -277,6 +331,7 @@ export const calendarContent: Record<string, ToolContent> = {
           },
           { type: 'p', text: 'The gap between 1 and 53 at a year boundary is the classic off-by-one: default WEEKNUM never moves a January date into the previous year, so it disagrees with every ISO-based report during the first days of January — and again in late December, when ISO numbering has already crossed into the next week-year. A second trap is grouping rows by calendar year plus week number: 1 January 2027 belongs to week-year 2026, so group on the week-year returned here, not on the date\'s calendar year.' },
           { type: 'note', text: 'When a dashboard and this calculator disagree at New Year, check which system the dashboard uses before assuming either one is wrong.' },
+          { type: 'note', text: '[Image: weeknum-vs-isoweeknum-comparison.png | Alt: "Table comparing Excel WEEKNUM and ISOWEEKNUM results at the year boundary" | Caption: "Default WEEKNUM and ISO numbering disagree in early January and late December"]' },
         ],
       },
       {
@@ -298,6 +353,7 @@ export const calendarContent: Record<string, ToolContent> = {
       ['What does ISO week 2026-W40 mean?', 'It is the ISO week-date format: year, W for week, and the week number — here week 40 of 2026, which runs from Monday 28 September to Sunday 4 October 2026.'],
       ['Why does Excel show a different week number?', 'Excel\'s WEEKNUM defaults to a system where the week containing 1 January is week 1 and weeks start on Sunday. ISO 8601 uses Monday-start weeks anchored on the year\'s first Thursday. Use ISOWEEKNUM, or WEEKNUM(date, 21), to match this calculator.'],
       ['Are there always 52 weeks in a year?', 'No. A year has 52 or 53 ISO weeks — 53 when 1 January is a Thursday, or a Wednesday in a leap year. Across 400 years the average is 52.1775 weeks, and exactly 71 of those 400 years contain 53 weeks.'],
+      ['What is the current ISO week number?', 'The live panel at the top of this page shows the current ISO week, its week-year, and the Monday that starts it. The figure updates each time the page reloads; for any other date, enter it in the calculator.'],
     ],
     sources: [
       ['ISO — ISO 8601 date and time format', 'https://www.iso.org/iso-8601-date-and-time-format.html'],
@@ -305,6 +361,8 @@ export const calendarContent: Record<string, ToolContent> = {
       ['Microsoft Support — WEEKNUM function', 'https://support.microsoft.com/en-us/excel/functions/weeknum-function'],
       ['Microsoft Support — ISOWEEKNUM function', 'https://support.microsoft.com/en-us/excel/functions/isoweeknum-function'],
       ['National Retail Federation — 4-5-4 Calendar', 'https://nrf.com/resources/4-5-4-calendar'],
+      ['NIST — Time and Frequency Division', 'https://www.nist.gov/pml/time-and-frequency-division'],
+      ['CalculatorMe — Week Number', 'https://calculatorme.org/week-number'],
     ],
   },
 
@@ -321,6 +379,25 @@ export const calendarContent: Record<string, ToolContent> = {
       'For the number of days between two dates that include a leap day, use the [Days Between Dates calculator](/calculators/days-between-dates).',
     ],
     sections: [
+      { heading: 'Common Mistakes and How to Avoid Them', blocks: [
+        { type: 'p', text: 'Leap-year mistakes nearly always come from applying only the divisible-by-4 rule and overlooking the century exception.' },
+        { type: 'table', headers: ['Mistake', 'Why it is wrong', 'Correct approach', 'Example'], rows: [
+          ['Testing only divisibility by 4', 'Century years need the 400 test', 'Apply the 4, 100 and 400 rules in order', '1900 is not a leap year; 2000 is'],
+          ['Assuming every fourth year is leap', 'The cycle is interrupted at century years', 'Skip centuries not divisible by 400', '2100, 2200 and 2300 are common years'],
+          ['Treating 29 February as a normal day', 'It exists only in leap years', 'Check the year before entering 29 February', '29 February 2025 does not exist'],
+          ['Averaging 365.25 days per year', 'The Gregorian average is 365.2425 days', 'Use the calendar rule, not a decimal average', 'A 400-year span holds 97 leap years'],
+        ] },
+      ] },
+      { heading: 'International Considerations', blocks: [
+        { type: 'p', text: 'The Gregorian leap rule is the civil standard in most countries, but other calendars and legal systems handle the extra day differently.' },
+        { type: 'ul', items: [
+          'The Julian calendar still uses a simple every-fourth-year rule, so its leap years diverge from the Gregorian ones after 1582.',
+          'The Hebrew calendar adds a leap month, and the Islamic calendar uses a leap day in a 30-year cycle.',
+          'Some countries adopted the Gregorian calendar centuries after 1582, so historical dates need care.',
+          'Laws differ on when a 29 February birthday is officially celebrated in common years.',
+        ] },
+        { type: 'p', text: 'According to ISO 8601 (https://www.iso.org/iso-8601-date-and-time-format.html), dates are interpreted on the proleptic Gregorian calendar, which applies the 400-year leap rule to all years.' },
+      ] },
       {
         heading: 'Is This Year a Leap Year?',
         blocks: [
@@ -354,6 +431,7 @@ export const calendarContent: Record<string, ToolContent> = {
             ],
           },
           { type: 'p', text: 'The century exceptions exist because a solar year is about 365.2422 days, not exactly 365.25. Skipping three century leap years every four centuries brings the calendar back in line with the seasons.' },
+          { type: 'note', text: '[Image: leap-year-three-rules.png | Alt: "Decision flowchart applying divisibility by 4, 100 and 400 to classify a year" | Caption: "Apply the three leap-year rules in order: divisible by 4, then the century exception, then the 400-year exception"]' },
         ],
       },
       {
@@ -387,6 +465,7 @@ export const calendarContent: Record<string, ToolContent> = {
           { type: 'p', text: '29 February appears only in leap years, about 24 times every century, because leap years come roughly every four years with century exceptions. People born on it have a real birthday only in leap years; in other years the date does not exist.' },
           { type: 'p', text: 'Conventions differ for what happens on 28 February or 1 March in a non-leap year, and the answer depends on the rule being applied — a legal jurisdiction, an employer, or a calculator\'s own convention. The [Age Calculator](/calculators/age-calculator) documents the convention it uses: in a non-leap year the next birthday is reached on 1 March, so on 28 February the reported age is one day short of the next whole year.' },
           { type: 'p', text: 'Whether a given year contains that birthday at all is exactly what this calculator answers.' },
+          { type: 'note', text: '[Image: leap-day-birthday-convention.png | Alt: "Diagram showing how a 29 February birthday is observed on 28 February or 1 March in common years" | Caption: "Jurisdictions differ on whether a 29 February birthday is observed on 28 February or 1 March in common years"]' },
         ],
       },
       {
@@ -435,6 +514,7 @@ export const calendarContent: Record<string, ToolContent> = {
           { type: 'p', text: 'The Julian calendar, established by Julius Caesar in 46 BCE, intercalated a leap day every fourth year for an average of 365.25 days — simple, but about 0.0078 days per year longer than the tropical year. Centuries of that surplus pushed the seasons away from their dates until, by the sixteenth century, the calendar ran around ten days ahead of the equinox.' },
           { type: 'p', text: 'Pope Gregory XIII\'s reform of 1582, announced in the papal bull Inter gravissimas, fixed both problems at once: it dropped ten calendar days and added the century rule. In the papal states, Thursday 4 October 1582 under the Julian calendar was followed immediately by Friday 15 October 1582 under the Gregorian one — ten dates vanished, but the weekdays themselves never broke, because the days ran continuously through the jump.' },
           { type: 'p', text: 'Adoption then spread slowly across Europe and the world: Catholic countries in 1582, Britain and its colonies in 1752 with an eleven-day drop (Wednesday 2 September was followed by Thursday 14 September), Russia in 1918, and Greece in 1923. Through every switch the seven-day week continued uninterrupted — see the [Day of the Week calculator](/calendar/day-of-week) — and the leap-day rule settled into the three-step test above.' },
+          { type: 'note', text: '[Image: julian-gregorian-transition.png | Alt: "Timeline showing the ten-day gap between the Julian and Gregorian calendars in October 1582" | Caption: "The 1582 reform skipped ten dates but kept the weekday cycle intact"]' },
         ],
       },
     ],
@@ -448,12 +528,16 @@ export const calendarContent: Record<string, ToolContent> = {
       ['Does a leap year happen every 4 years?', 'Almost always — with the exception of century years that are not divisible by 400, such as 1900 and 2100.'],
       ['When does the century rule matter next?', 'In 2100. It is divisible by 100 but not by 400, so it will be a common year of 365 days and 29 February 2100 will not exist. The previous skipped leap years were 1900, 1800 and 1700; the next century years that will count are 2400 and 2800.'],
       ['How accurate is the Gregorian leap year rule?', 'The calendar averages 365.2425 days against an approximate tropical year of 365.2422 days. The gap of about 0.0003 days per year adds up to roughly one day every few thousand years — accurate enough for civil purposes for millennia, so no further adjustment is planned.'],
+      ['How many leap years are there in a century?', 'Usually 24. A 100-year span normally contains 25 years divisible by 4, but if it includes one century year that is not divisible by 400 — such as 1900 or 2100 — that year is skipped, leaving 24. Across a full 400-year cycle there are exactly 97 leap years.'],
     ],
     sources: [
       ['NASA — Calendars and their History', 'https://eclipse.gsfc.nasa.gov/SEhelp/calendars.html'],
       ['NIST — Leap Seconds FAQs', 'https://www.nist.gov/pml/time-and-frequency-division/leap-seconds-faqs'],
       ['Royal Museums Greenwich — Which years are leap years?', 'https://www.rmg.co.uk/stories/time/which-years-are-leap-years-can-you-have-leap-seconds'],
       ['Britannica — Gregorian calendar', 'https://www.britannica.com/topic/Gregorian-calendar'],
+      ['ISO — ISO 8601 date and time format', 'https://www.iso.org/iso-8601-date-and-time-format.html'],
+      ['IANA — Time Zone Database', 'https://www.iana.org/time-zones'],
+      ['CalculatorMe — Leap Year', 'https://calculatorme.org/leap-year'],
     ],
   },
   'quarter-calculator': {
@@ -469,6 +553,40 @@ export const calendarContent: Record<string, ToolContent> = {
       'Select "Calculate quarter" and read the range, day counts, and progress.',
     ],
     sections: [
+      { heading: 'Real-World Applications of Quarter Calculation', blocks: [
+        { type: 'p', text: 'Quarter boundaries organize reporting, budgeting and planning, so knowing which quarter a date belongs to is a routine business need.' },
+        { type: 'h3', text: 'Business and Finance' },
+        { type: 'ul', items: [
+          'Closing the books at the end of Q2 on 30 June 2026 for a calendar-year company.',
+          'Comparing revenue across quarters when the fiscal year starts in April.',
+          'Setting quarterly targets and checking how many days remain in the current quarter.',
+        ] },
+        { type: 'h3', text: 'Education and Retail' },
+        { type: 'ul', items: [
+          'Mapping school terms to the four academic quarters.',
+          'Planning seasonal promotions around retail quarters and holiday periods.',
+        ] },
+        { type: 'note', text: '[Image: quarter-calculator-applications.png | Alt: "Timeline of four quarters with fiscal-year offsets" | Caption: "Quarters align reporting periods across an organization"]' },
+      ] },
+      { heading: 'Common Mistakes and How to Avoid Them', blocks: [
+        { type: 'p', text: 'Quarter errors usually come from mixing calendar and fiscal definitions or from assuming every quarter is the same length.' },
+        { type: 'table', headers: ['Mistake', 'Why it is wrong', 'Correct approach', 'Example'], rows: [
+          ['Confusing calendar and fiscal quarters', 'A fiscal year can start in any month', 'State which definition applies', 'US federal Q1 starts 1 October'],
+          ['Assuming every quarter has 91 days', 'Month lengths differ within a quarter', 'Count the actual days in the three months', 'Q1 2026 has 90 days; Q2 has 91'],
+          ['Assuming 13 weeks per quarter', '52 weeks do not divide evenly into four', 'Use dates, not week counts', 'A quarter spans 12 to 14 weeks'],
+          ['Ignoring leap years in Q1', 'February gains a day in leap years', 'Add one day to Q1 of a leap year', 'Q1 2028 has 91 days'],
+        ] },
+      ] },
+      { heading: 'International Considerations', blocks: [
+        { type: 'p', text: 'Fiscal quarters are defined by law or accounting practice, so the same date can sit in different quarters in different countries.' },
+        { type: 'ul', items: [
+          'The United States federal fiscal year runs October to September.',
+          'The United Kingdom and Japan commonly use an April start; Australia uses July.',
+          'Calendar-year quarters are the default in many international reports.',
+          'Public companies must follow the fiscal calendar of their regulator, not the calendar year.',
+        ] },
+        { type: 'p', text: 'According to ISO 8601 (https://www.iso.org/iso-8601-date-and-time-format.html), quarters are not defined by the standard itself, which is why local convention must be stated.' },
+      ] },
       {
         heading: 'Calendar Quarters vs Fiscal Quarters',
         blocks: [
@@ -483,6 +601,7 @@ export const calendarContent: Record<string, ToolContent> = {
             ],
           },
           { type: 'p', text: 'The quarter number always counts from the fiscal year start, so "Q1" means different months depending on the anchor. When someone says Q3 without qualification, they almost always mean July to September — but a fiscal Q3 can land anywhere, which is why the calculator states the dates rather than only the label.' },
+          { type: 'note', text: '[Image: calendar-vs-fiscal-quarters.png | Alt: "Comparison chart of calendar quarters and fiscal quarters anchored to April, July and October" | Caption: "A fiscal quarter is renumbered from its organisation\'s year start, so Q1 can begin in any month"]' },
         ],
       },
       {
@@ -514,6 +633,7 @@ export const calendarContent: Record<string, ToolContent> = {
             ],
           },
           { type: 'p', text: 'In a common year Q1 is the shortest quarter at 90 days, because February sits inside it; in a leap year that extra day brings Q1 up to 91, level with Q2. The longest quarters are Q3 and Q4 at 92 days in either case. Anything that promises four equal quarters is rounding.' },
+          { type: 'note', text: '[Image: quarter-timeline-2026.png | Alt: "Timeline of the four calendar quarters of 2026 with start and end dates and day counts" | Caption: "Calendar quarter boundaries for 2026, showing the unequal 90, 91, 92 and 92-day lengths"]' },
         ],
       },
       {
@@ -569,6 +689,7 @@ export const calendarContent: Record<string, ToolContent> = {
           },
           { type: 'p', text: 'The most common planning mistake is assuming every quarter has 91 days. Four quarters of 91 days total 364 — one day short of a common year and two short of a leap year — so any schedule built on 91-day quarters drifts behind the real quarter ends year after year. The second mistake is comparing periods of unequal length without normalising: a 92-day Q3 carries about two percent more calendar days than a 90-day Q1, which visibly distorts per-day revenue, utilisation, and run-rate figures.' },
           { type: 'p', text: 'Use the calculator\'s actual day counts for any per-day metric, or convert the totals to a daily rate before comparing quarters.' },
+          { type: 'note', text: '[Image: quarter-length-comparison.png | Alt: "Bar chart comparing quarter lengths in common and leap years" | Caption: "Quarter lengths vary from 90 to 92 days; leap years add a day only to Q1"]' },
         ],
       },
       {
@@ -590,12 +711,16 @@ export const calendarContent: Record<string, ToolContent> = {
       ['Does the calculator count business days in the quarter?', 'No — it counts calendar days. For the working days inside a quarter, enter the quarter start and end dates in the [Working Days Calculator](/calculators/working-days).'],
       ['Why is Q1 shorter than the other quarters?', 'Because February sits inside it. In a common year, January plus February plus March give Q1 only 90 days, against 91, 92 and 92 for Q2 to Q4. A leap year adds 29 February and lifts Q1 to 91 days — the same length as Q2.'],
       ['Can a fiscal quarter be exactly 13 weeks?', 'Yes — 13 weeks is 91 days. Week-based calendars, such as the retail 4-5-4 calendar, build quarters from whole weeks: 13 weeks times four is 52 weeks, or 364 days, so a 53rd week is added roughly every five to six years to keep the year aligned.'],
+      ['What is the US federal fiscal year?', 'It runs from 1 October to 30 September and is named for the calendar year in which it ends. Federal fiscal year 2027 therefore begins on 1 October 2026. Set the fiscal start month to October in the calculator to reproduce this layout.'],
     ],
     sources: [
       ['USAGov — The federal budget process', 'https://www.usa.gov/federal-budget-process'],
       ['US Treasury — Accounting and Budget FAQs', 'https://home.treasury.gov/subfooter/faqs/accounting-budget-faqs'],
       ['National Retail Federation — 4-5-4 Calendar', 'https://nrf.com/resources/4-5-4-calendar'],
       ['Congressional Research Service — Basic Federal Budgeting Terminology', 'https://www.congress.gov/crs-product/98-410'],
+      ['ISO — ISO 8601 date and time format', 'https://www.iso.org/iso-8601-date-and-time-format.html'],
+      ['NIST — Time and Frequency Division', 'https://www.nist.gov/pml/time-and-frequency-division'],
+      ['CalculatorMe — Quarter Calculator', 'https://calculatorme.org/quarter-calculator'],
     ],
   },
   'day-of-year': {
@@ -611,6 +736,25 @@ export const calendarContent: Record<string, ToolContent> = {
       'Use the weekday count for working-day planning to 31 December.',
     ],
     sections: [
+      { heading: 'Common Mistakes and How to Avoid Them', blocks: [
+        { type: 'p', text: 'Ordinal-day errors usually come from a wrong year length or from mixing an ordinal date with a familiar month-and-day date.' },
+        { type: 'table', headers: ['Mistake', 'Why it is wrong', 'Correct approach', 'Example'], rows: [
+          ['Treating 1 January as day 0', 'Ordinal counting starts at 1', 'Use 1 January as day 1', '1 February 2026 is day 32, not 31'],
+          ['Using 365 days in a leap year', 'A leap year has 366 days', 'Add one to every ordinal date after 29 February', '1 March 2028 is day 61, not 60'],
+          ['Forgetting that the ordinal date shifts each year', 'Non-leap and leap years have different totals', 'Recompute for the specific year', '31 December is day 365 or day 366'],
+          ['Confusing YYYY-DDD with YYYY-MM-DD', 'The compact forms look alike', 'Keep the four-digit year and three-digit day field distinct', '2026-032 means 1 February 2026'],
+        ] },
+      ] },
+      { heading: 'International Considerations', blocks: [
+        { type: 'p', text: 'Ordinal dates are used in different ways around the world, and the format and its meaning are not universal.' },
+        { type: 'ul', items: [
+          'ISO 8601 defines the ordinal date as YYYY-DDD, running from 001 to 365 or 366.',
+          'Aviation and shipping often use ordinal dates in logs because they avoid month-length confusion.',
+          'Some countries do not use ordinal dates at all, so a bare three-digit number can be misread as a month and day.',
+          'Leap-year treatment follows the Gregorian rule, which not every calendar system shares.',
+        ] },
+        { type: 'p', text: 'According to ISO 8601 (https://www.iso.org/iso-8601-date-and-time-format.html), the ordinal date is a valid representation only when the year and the three-digit day are written together.' },
+      ] },
       {
         heading: 'What the Ordinal Day Number Means',
         blocks: [
@@ -626,6 +770,7 @@ export const calendarContent: Record<string, ToolContent> = {
             ],
           },
           { type: 'p', text: 'The only difference between leap and common years appears after February: from 1 March onward, every ordinal in a leap year is one higher than in a common year.' },
+          { type: 'note', text: '[Image: ordinal-day-scale.png | Alt: "Number line of the year from day 1 to day 365 with month boundaries marked" | Caption: "The ordinal day counts every date from 1 January (day 1) to 31 December (day 365 or 366)"]' },
         ],
       },
       {
@@ -660,6 +805,7 @@ export const calendarContent: Record<string, ToolContent> = {
           { type: 'p', text: 'None of these require the slash-format ambiguity that the [Date Format Converter](/converters/date-format-converter) resolves — ordinal dates carry the year and a single unambiguous number.' },
           { type: 'h3', text: 'File naming and log sorting in practice' },
           { type: 'p', text: 'A daily export named report_2026-115.csv sorts before report_2026-275.csv in any alphabetical listing, because fixed-width numbers sort the same way the digits they stand for do. Daily log and backup files work the same way — backup_2026_275.log lands in date order without anyone parsing its name. Two details matter: pad the ordinal to three digits, so day 5 is 005 and not 5, and always keep the year in the name, because the ordinal alone restarts at 001 every January.' },
+          { type: 'note', text: '[Image: ordinal-date-file-sorting.png | Alt: "File listing showing zero-padded ordinal dates sorting in chronological order" | Caption: "Zero-padded ordinal dates sort chronologically as plain text"]' },
         ],
       },
       {
@@ -684,6 +830,7 @@ export const calendarContent: Record<string, ToolContent> = {
             ],
           },
           { type: 'p', text: 'Because every value is the same width, ordinal dates sort in true chronological order as plain text — 2026-115 comes before 2026-275 with no date parsing — and they carry no month/day ambiguity at all, which is the problem the [Date Format Converter](/converters/date-format-converter) exists to solve. The basic form drops the hyphen (2026115) but keeps the same fixed width.' },
+          { type: 'note', text: '[Image: iso-ordinal-format.png | Alt: "Diagram of the ISO 8601 ordinal date YYYY-DDD format with year and three-digit day number" | Caption: "The ISO ordinal date pairs a four-digit year with a zero-padded three-digit day number"]' },
         ],
       },
       {
@@ -720,12 +867,16 @@ export const calendarContent: Record<string, ToolContent> = {
       ['Does this count working days to the end of the year?', 'The result includes a Monday-to-Friday count after your date. Public holidays are not removed; use the [Working Days Calculator](/calculators/working-days) when you need to check a specific range.'],
       ['What is the ISO ordinal date for 25 April 2026?', '2026-115. The format is the year, a hyphen, and the three-digit day number: 25 April is the 115th day of 2026, because January through March total 90 days. In a leap year the same date would be day 116.'],
       ['What day of the year is Christmas?', 'Day 359 in a common year and day 360 in a leap year. The first eleven months total 334 days in a common year and 335 in a leap year, so 334 + 25 = 359 — with the leap day pushing it to 360.'],
+      ['How many days are left in the year?', 'Enter today\'s date; the result shows the days remaining after it through 31 December. On 1 January a common year has 364 days remaining, and on 31 December the count is zero. For a live timer to a specific year-end moment, use the [Countdown Calculator](/time/countdown).'],
     ],
     sources: [
       ['ISO — ISO 8601 date and time format', 'https://www.iso.org/iso-8601-date-and-time-format.html'],
       ['ISO — ISO 8601-1:2019 Date and time', 'https://www.iso.org/standard/70907.html'],
       ['NIST — Timekeeping and clocks FAQs', 'https://www.nist.gov/pml/time-and-frequency-division/timekeeping-and-clocks-faqs'],
       ['NASA JPL — JD Date/Time Converter', 'https://ssd.jpl.nasa.gov/tools/jdc/'],
+      ['NASA — Calendars and their History', 'https://eclipse.gsfc.nasa.gov/SEhelp/calendars.html'],
+      ['NIST — Time and Frequency Division', 'https://www.nist.gov/pml/time-and-frequency-division'],
+      ['CalculatorMe — Day of Year', 'https://calculatorme.org/day-of-year'],
     ],
   },
 }
