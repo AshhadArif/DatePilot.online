@@ -125,6 +125,18 @@ for (const [route, [title, description]] of Object.entries(routes)) {
     pageNode.about = authorRef
   }
   const graph = [pageNode, organizationNode, personNode]
+  if (route !== '/') {
+    const segments = route.split('/').filter(Boolean)
+    const itemListElement = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` }]
+    let accumulated = ''
+    segments.forEach((segment, index) => {
+      accumulated += `/${segment}`
+      const rawName = routes[accumulated]?.[0] ?? segment.replace(/-/g, ' ')
+      const name = rawName.split('\u2014')[0].trim()
+      itemListElement.push({ '@type': 'ListItem', position: index + 2, name, item: `${siteUrl}${accumulated}/` })
+    })
+    graph.push({ '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement })
+  }
   if (route === '/') {
     graph.push({
       '@type': 'WebSite', '@id': `${siteUrl}/#website`, name: 'DatePilot', url: siteUrl, publisher: publisherRef, inLanguage: 'en',
