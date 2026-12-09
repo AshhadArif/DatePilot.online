@@ -279,6 +279,21 @@ export const timeContent: Record<string, ToolContent> = {
       'Check the date as well as the time: a conversion can cross midnight into the next or previous day.',
     ],
     sections: [
+      { heading: 'Real-World Applications of Time Zone Conversion', blocks: [
+        { type: 'p', text: 'A time zone converter keeps people in different places on the same schedule, which matters whenever a commitment crosses a border.' },
+        { type: 'h3', text: 'Remote Work and Meetings' },
+        { type: 'ul', items: [
+          'Booking a call that works for colleagues in London, New York and Singapore.',
+          'Setting a deadline in UTC so every office reads the same instant.',
+          'Checking whether a support shift handover crosses midnight in another zone.',
+        ] },
+        { type: 'h3', text: 'Travel and Logistics' },
+        { type: 'ul', items: [
+          'Reading an airline arrival time in local time rather than the departure zone.',
+          'Confirming a hotel check-in time in the destination zone before travelling.',
+        ] },
+        { type: 'note', text: '[Image: time-zone-converter-applications.png | Alt: "A world clock showing one meeting time in several named zones" | Caption: "One instant, many local clock readings"]' },
+      ] },
       {
         heading: 'What Is a Time Zone Converter?',
         blocks: [
@@ -413,6 +428,30 @@ export const timeContent: Record<string, ToolContent> = {
       'Press "Reset" to return the input to the start of today.',
     ],
     sections: [
+      { heading: 'Real-World Applications of Time Since', blocks: [
+        { type: 'p', text: 'A time-since calculator measures how long ago a moment was, which is useful for milestones, records and live monitoring.' },
+        { type: 'h3', text: 'Personal Milestones' },
+        { type: 'ul', items: [
+          'Counting how long since a wedding, a graduation or the birth of a child.',
+          'Tracking the age of a pet or the time since a habit began.',
+        ] },
+        { type: 'h3', text: 'Operations and Records' },
+        { type: 'ul', items: [
+          'Measuring system uptime or the time since the last deployment.',
+          'Checking how long ago a payment or request was submitted.',
+        ] },
+        { type: 'note', text: '[Image: time-since-applications.png | Alt: "A past timestamp with the elapsed days, hours and minutes shown" | Caption: "Time since turns a past moment into a live duration"]' },
+      ] },
+      { heading: 'International Considerations', blocks: [
+        { type: 'p', text: 'Elapsed time is the same everywhere, but the moment it is measured from depends on the time zone and the clock rules in use.' },
+        { type: 'ul', items: [
+          'A past timestamp must be read in a stated zone before subtracting, or the result can be off by hours.',
+          'Daylight-saving transitions make some days 23 or 25 hours long, which affects hour-based results.',
+          'Date and time formats differ by region, so parse the input according to its locale.',
+          'Leap seconds are ignored by most systems, so extremely precise elapsed-time work needs a specialised scale.',
+        ] },
+        { type: 'p', text: 'According to ISO 8601 (https://www.iso.org/iso-8601-date-and-time-format.html), an exact instant should be written with a UTC offset or a named zone.' },
+      ] },
       {
         heading: 'What Is a Time Since Calculator?',
         blocks: [
@@ -528,6 +567,31 @@ export const timeContent: Record<string, ToolContent> = {
       'The second line shows the gross shift length, the break deducted, and whether the shift ran overnight.',
     ],
     sections: [
+      { heading: 'Real-World Applications of Work Hours', blocks: [
+        { type: 'p', text: 'A work hours calculator turns start and end times into the paid or tracked hours in a shift, including breaks.' },
+        { type: 'h3', text: 'Payroll and Timesheets' },
+        { type: 'ul', items: [
+          'Summing daily shift hours into weekly payroll totals.',
+          'Subtracting an unpaid lunch break from a nine-hour day.',
+          'Separating regular hours from overtime on a long shift.',
+        ] },
+        { type: 'h3', text: 'Planning and Client Work' },
+        { type: 'ul', items: [
+          'Estimating labour hours for a project or service call.',
+          'Tracking billable hours against an agreed retainer.',
+        ] },
+        { type: 'note', text: '[Image: work-hours-applications.png | Alt: "Timesheet rows with start time, end time, break and total hours" | Caption: "Breaks and overtime turn raw clock times into paid hours"]' },
+      ] },
+      { heading: 'International Considerations', blocks: [
+        { type: 'p', text: 'Work-hour rules vary widely, so a timesheet that is correct in one country may not match another.' },
+        { type: 'ul', items: [
+          'The working week differs: Monday to Friday in many countries, Sunday to Thursday in parts of the Middle East, and six-day weeks in some sectors.',
+          'Overtime thresholds and premium rates are set by local labour law.',
+          'Public holidays and rest days differ, which changes what counts as a paid hour.',
+          'Some regions use a 12-hour clock, so AM and PM must be read carefully in timesheets.',
+        ] },
+        { type: 'p', text: 'According to the US Department of Labor (https://www.dol.gov/), overtime rules depend on jurisdiction, so hour calculations should always be checked against the applicable law.' },
+      ] },
       {
         heading: 'What Is a Work Hours Calculator?',
         blocks: [

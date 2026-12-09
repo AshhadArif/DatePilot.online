@@ -245,6 +245,30 @@ export const ageContent: Record<string, ToolContent> = {
       'If the dates are the same, the calculator reports a zero gap.',
     ],
     sections: [
+      { heading: 'Real-World Applications of Age Difference', blocks: [
+        { type: 'p', text: 'Comparing two ages answers questions about gaps, generations and cohorts that a single age cannot.' },
+        { type: 'h3', text: 'Family and Personal' },
+        { type: 'ul', items: [
+          'Finding the exact gap between two siblings born on 15 March 1990 and 2 August 1994.',
+          'Working out the age difference between a parent and a child on a given date.',
+        ] },
+        { type: 'h3', text: 'Research and Administration' },
+        { type: 'ul', items: [
+          'Comparing ages within a cohort or a team on a fixed reference date.',
+          'Checking an age gap against a legal or policy threshold.',
+        ] },
+        { type: 'note', text: '[Image: age-difference-applications.png | Alt: "Two timelines showing two birth dates and the gap between them" | Caption: "The age difference is the gap between two ages on the same date"]' },
+      ] },
+      { heading: 'International Considerations', blocks: [
+        { type: 'p', text: 'Age differences are computed from calendar dates, but the inputs and legal meaning can vary by region.' },
+        { type: 'ul', items: [
+          'Date order differs, so a birth date written 03/04/1990 can be misread across locales.',
+          'Age is a date-only question, but a timestamp near midnight in another zone can shift the date.',
+          'Legal age thresholds and leap-day birthday rules differ by jurisdiction.',
+          'Calendars other than the Gregorian system record birth dates differently.',
+        ] },
+        { type: 'p', text: 'According to ISO 8601 (https://www.iso.org/iso-8601-date-and-time-format.html), writing dates year-first avoids the ambiguity that most age-input errors come from.' },
+      ] },
       {
         heading: 'What Is an Age Difference Calculator?',
         blocks: [

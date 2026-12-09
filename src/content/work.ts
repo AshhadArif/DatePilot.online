@@ -15,6 +15,31 @@ export const workContent: Record<string, ToolContent> = {
       'If your deadline must also exclude holidays, remove those dates manually from the total.',
     ],
     sections: [
+      { heading: 'Real-World Applications of Working Days', blocks: [
+        { type: 'p', text: 'Business-day counts drive deadlines, delivery windows and pay periods, so they appear wherever a schedule depends on when people actually work.' },
+        { type: 'h3', text: 'Contracts and Delivery' },
+        { type: 'ul', items: [
+          'Measuring a five-business-day response window stated in a service contract.',
+          'Checking whether a shipping promise of three working days lands before a weekend.',
+          'Confirming a notice period defined in business days rather than calendar days.',
+        ] },
+        { type: 'h3', text: 'Payroll and Project Planning' },
+        { type: 'ul', items: [
+          'Counting payable working days in a month for payroll.',
+          'Estimating how many working days a project phase will take.',
+        ] },
+        { type: 'note', text: '[Image: working-days-applications.png | Alt: "A monthly calendar with weekends and holidays removed to show working days" | Caption: "Working-day counts exclude weekends and holidays"]' },
+      ] },
+      { heading: 'International Considerations', blocks: [
+        { type: 'p', text: 'A working day is defined by local practice, so the same phrase means different things in different countries.' },
+        { type: 'ul', items: [
+          'Weekends vary: Saturday and Sunday in many countries, Friday and Saturday in parts of the Middle East, and a single rest day elsewhere.',
+          'Public holidays are set nationally or regionally and change from year to year.',
+          'Some contracts count the start day and others exclude it, shifting the total by one.',
+          'Business days that cross a time zone can be affected by a cutoff time for same-day processing.',
+        ] },
+        { type: 'p', text: 'According to the US Office of Personnel Management (https://www.opm.gov/), federal holidays are defined by statute, which is why a holiday list must be named explicitly.' },
+      ] },
       {
         heading: 'What Counts as a Working Day?',
         blocks: [
@@ -164,6 +189,31 @@ export const workContent: Record<string, ToolContent> = {
       'If the period must also exclude public holidays, remove those dates yourself — this calculator applies the Monday-to-Friday rule only.',
     ],
     sections: [
+      { heading: 'Real-World Applications of a Business Date Calculator', blocks: [
+        { type: 'p', text: 'A business date calculator moves a date by working days, which is how most contracts and service promises are actually written.' },
+        { type: 'h3', text: 'Contracts and Service Levels' },
+        { type: 'ul', items: [
+          'Finding the date a 10-business-day return window closes.',
+          'Projecting an SLA response deadline that excludes weekends.',
+          'Scheduling delivery five working days after an order is confirmed.',
+        ] },
+        { type: 'h3', text: 'Planning and Administration' },
+        { type: 'ul', items: [
+          'Setting a permit application deadline measured in business days.',
+          'Moving a project milestone by working days rather than calendar days.',
+        ] },
+        { type: 'note', text: '[Image: business-date-applications.png | Alt: "A start date walked forward by working days across weekends and a holiday" | Caption: "Business-day arithmetic skips non-working days"]' },
+      ] },
+      { heading: 'International Considerations', blocks: [
+        { type: 'p', text: 'Because business days depend on local working patterns, a cross-border deadline needs the destination calendar, not just the date.' },
+        { type: 'ul', items: [
+          'Weekend definitions differ across regions, so the same count can land on a different date.',
+          'Holiday calendars are country-specific and can include regional and religious holidays.',
+          'Some agreements define business days as Monday to Friday regardless of local holidays.',
+          'A cutoff time in one time zone may roll a submission into the next business day elsewhere.',
+        ] },
+        { type: 'p', text: 'According to the US Office of Personnel Management (https://www.opm.gov/), holiday schedules are published by jurisdiction, so the applicable list should be stated with any business-day deadline.' },
+      ] },
       {
         heading: 'What Is a Business Date Calculator?',
         blocks: [

@@ -379,6 +379,21 @@ export const calendarContent: Record<string, ToolContent> = {
       'For the number of days between two dates that include a leap day, use the [Days Between Dates calculator](/calculators/days-between-dates).',
     ],
     sections: [
+      { heading: 'Real-World Applications of Leap-Year Checks', blocks: [
+        { type: 'p', text: 'Leap-year checks matter whenever a calculation depends on whether February has 28 or 29 days.' },
+        { type: 'h3', text: 'Finance and Payroll' },
+        { type: 'ul', items: [
+          'Checking whether a February payroll period contains 20 or 21 working days.',
+          'Calculating daily interest in a leap year, when the year has 366 days instead of 365.',
+          'Confirming the day count for a February billing cycle.',
+        ] },
+        { type: 'h3', text: 'Scheduling and Records' },
+        { type: 'ul', items: [
+          'Deciding when to celebrate a 29 February birthday in a common year.',
+          'Planning a February 2028 event without miscounting the month length.',
+        ] },
+        { type: 'note', text: '[Image: leap-year-applications.png | Alt: "A February calendar in a common year and a leap year side by side" | Caption: "One extra day changes February-dependent plans"]' },
+      ] },
       { heading: 'Common Mistakes and How to Avoid Them', blocks: [
         { type: 'p', text: 'Leap-year mistakes nearly always come from applying only the divisible-by-4 rule and overlooking the century exception.' },
         { type: 'table', headers: ['Mistake', 'Why it is wrong', 'Correct approach', 'Example'], rows: [
