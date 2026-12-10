@@ -28,7 +28,7 @@ export const contentPages: Record<string, ContentPageData> = {
           {
             type: 'p',
             text:
-              'DatePilot is written, built, and maintained by Fahad, the site\'s founder and editor. There is no separate newsroom and no anonymous content team. The same person who writes the explanations also maintains the calculators, reviews corrections, and decides what gets published. You can read more on the [about the editor](/about/author) page.',
+              'DatePilot is written, built, and maintained by Fahad, the site\'s founder and editor. There is no separate newsroom and no anonymous content team. The same person who writes the explanations also maintains the calculators, reviews corrections, and decides what gets published. You can read more on the [about the editor](/about/author) page. The site\'s marketing and outreach are supported by [Bazmino Creatives](https://bazminocreatives.com/), a digital marketing agency.',
           },
           {
             type: 'p',

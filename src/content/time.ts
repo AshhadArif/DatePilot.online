@@ -239,7 +239,7 @@ export const timeContent: Record<string, ToolContent> = {
       {
         heading: 'Related Tools',
         blocks: [
-          { type: 'p', text: 'Total a shift with breaks using the [Work Hours Calculator](/time/work-hours-calculator), measure how long since a past moment with the [Time Since Calculator](/time/time-since-calculator), convert between zones with the [Time Zone Converter](/time/time-zone-converter), count calendar days with [Days Between Dates](/calculators/days-between-dates), and see remaining time to an event with the [Countdown Calculator](/time/countdown).' },
+          { type: 'p', text: 'Total a shift with breaks using the [Work Hours Calculator](/time/work-hours-calculator), measure how long since a past moment with the [Time Since Calculator](/time/time-since-calculator), convert between zones with the [Time Zone Converter](/time/time-zone-converter), count calendar days with [Days Between Dates](/calculators/days-between-dates), and see remaining time to an event with the [Countdown Calculator](/time/countdown). For comparing products, specifications, or percentage differences rather than times, [CompareForge](https://compareforge.online/) provides sourced side-by-side comparisons.' },
         ],
       },
     ],

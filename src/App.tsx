@@ -802,7 +802,11 @@ function Breadcrumbs({ items, go }: { items: [string, string][]; go: (p: string)
 function RichText({ text, go }: { text: string; go: (path: string) => void }) {
   const parts = text.split(/\[([^\]]+)\]\(([^)]+)\)/g)
   return <>{parts.map((part, index) => {
-    if (index % 3 === 1) return <NavLink key={index} className="inline-link" to={parts[index + 1]} go={go}>{part}</NavLink>
+    if (index % 3 === 1) {
+      const href = parts[index + 1]
+      if (/^https?:\/\//i.test(href)) return <a key={index} className="inline-link" href={href} target="_blank" rel="noopener">{part}</a>
+      return <NavLink key={index} className="inline-link" to={href} go={go}>{part}</NavLink>
+    }
     if (index % 3 === 2) return null
     return part ? <span key={index}>{part}</span> : null
   })}</>
